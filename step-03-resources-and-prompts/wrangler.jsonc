@@ -1,0 +1,15 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-03",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-02",
+	// Notes live in KV, not in memory. No id here on purpose: this step gets its
+	// own namespace instead of sharing step 02's. Wrangler creates it on first
+	// deploy (or run: npx wrangler kv namespace create NOTES, and paste the id).
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "7329737bb34546f09fb985215040f56b"
+		}
+	]
+}
