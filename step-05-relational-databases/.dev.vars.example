@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local work. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-long-random-string-from-openssl-rand-base64-32
+GITHUB_CLIENT_ID=your-github-oauth-app-client-id
+GITHUB_CLIENT_SECRET=your-github-oauth-app-client-secret
+BASE_URL=http://localhost:8787
+# From the Neon console: Connect, choose the step-05 branch (or dev), copy the connection string.
+NEON_DATABASE_URL=postgresql://user:password@ep-example-123456.region.aws.neon.tech/neondb?sslmode=require

@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-05",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-02",
+	// Auth data stays in D1 (shared with step 04 so the same sign-ins keep working).
+	// Business data lives in Neon: the connection string is the secret NEON_DATABASE_URL.
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"migrations_dir": "migrations",
+			"database_id": "df28127b-6cc3-4033-a5e7-ce857f480d75"
+		}
+	],
+	// The MCP SDK imports "zod/v4" and Better Auth imports "zod". Bundled together they
+	// load Zod in the wrong order ("ZodLazy is not a constructor"), so use one entry.
+	"alias": {
+		"zod/v4": "./node_modules/zod/index.js"
+	}
+	// BASE_URL is set as a secret/var at deploy time, see NOTES.md.
+}
