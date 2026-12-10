@@ -97,3 +97,7 @@ erDiagram
 ## Reflection
 
 _Write three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own._
+
+Learned: First , second , third normal form i-e org_id is in every key
+Hard: The github redirect uri is not associated error, setting up neon project and its branches
+Next: I will learn how to use relational databases in project
