@@ -1,0 +1,19 @@
+# Copy to .dev.vars for local work. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-long-random-string-from-openssl-rand-base64-32
+GITHUB_CLIENT_ID=your-github-oauth-app-client-id
+GITHUB_CLIENT_SECRET=your-github-oauth-app-client-secret
+BASE_URL=http://localhost:8787
+
+# The Worker reaches Neon through Hyperdrive as the least-privilege role. For local
+# 'wrangler dev', Hyperdrive needs a plain connection string for the DEV branch, as the
+# stockroom_connector role (not the owner). Wrangler reads this exact name:
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:password@ep-example-123456.region.aws.neon.tech/neondb?sslmode=require
+# The dedicated (enterprise) database, same role name, for local dev:
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://stockroom_connector:password@ep-enterprise-123456.region.aws.neon.tech/neondb?sslmode=require
+
+# Used ONLY by the migrate / seed / create-connector-role scripts, never by the Worker:
+# the OWNER role connection string (the one Neon shows by default) for the dev branch.
+NEON_OWNER_URL=postgresql://neondb_owner:password@ep-example-123456.region.aws.neon.tech/neondb?sslmode=require
+# The OWNER string of the dedicated enterprise database (migrations and seeding only).
+# Leave it out until you have one; "npm run migrate" then migrates only the shared database.
+NEON_ENTERPRISE_OWNER_URL=postgresql://neondb_owner:password@ep-enterprise-123456.region.aws.neon.tech/neondb?sslmode=require
